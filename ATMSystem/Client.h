@@ -19,7 +19,8 @@ namespace client
 		bool deletionFlag{};
 	};
 
-	extern ST_Client currentClient;
+	extern ST_Client* currentClient;
+	extern vector <ST_Client> vClients;
 
 	ST_Client ConvertLineToClientRecord(const string&, const string & = "#:#");
 

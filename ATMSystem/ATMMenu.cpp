@@ -14,7 +14,22 @@ namespace atmMenu
 	{
 		utilities::PrintScreenHeader("Check Balance Screen");
 
-		transactions::ShowUserBalance(client::currentClient.accountBalance);
+		transactions::ShowUserBalance(client::currentClient->accountBalance);
+	}
+
+	void ShowDepositScreen()
+	{
+		utilities::PrintScreenHeader("Deposit Screen");
+
+		double amount{ input::ReadDouble("\n Enter a deposit amount: ") };
+
+		while (amount <= 0)
+		{
+			cout << "\n Amount must be greater than zero.";
+			amount = input::ReadDouble("\n Enter another deposit amount: ");
+		}
+
+		transactions::UpdateClientBalance(client::vClients, amount);
 	}
 
 	void PerformAtmMenuOptions(EN_AtmMenuOptions option)
@@ -25,6 +40,7 @@ namespace atmMenu
 			ShowCheckBalanceScreen();
 			break;
 		case atmMenu::EN_AtmMenuOptions::Deposit:
+			ShowDepositScreen();
 			break;
 		case atmMenu::EN_AtmMenuOptions::Withdraw:
 			break;

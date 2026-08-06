@@ -19,13 +19,13 @@ namespace login
 	{
 		utilities::PrintScreenHeader("Login Screen");
 
-		vector <client::ST_Client> vClients{ client::LoadClientsRecordFromFile(client::clientsFileName) };
+		client::vClients = client::LoadClientsRecordFromFile(client::clientsFileName);
 
 		short attemptsLeft{ 3 };
 
 		do
 		{
-			client::ST_Client* foundClient{ ClientAuthenticate(vClients) };
+			client::ST_Client* foundClient{ ClientAuthenticate(client::vClients) };
 
 			if (!foundClient)
 			{
@@ -44,7 +44,7 @@ namespace login
 			}
 			else
 			{
-				client::currentClient = *foundClient;
+				client::currentClient = foundClient;
 				return true;
 			}
 
