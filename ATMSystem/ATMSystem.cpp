@@ -7,7 +7,14 @@ using namespace std;
 
 int main()
 {
-	
+	if (login::Login())
+	{
+		cout << "\n Success Login.";
+	}
+	else
+	{
+		cout << "\n Faild Login.";
+	}
 	
 	cout << endl;
 

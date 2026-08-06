@@ -7,4 +7,6 @@ using namespace std;
 namespace login
 {
 	client::ST_Client ClientAuthenticate(vector <client::ST_Client>&);
+
+	bool Login();
 }
