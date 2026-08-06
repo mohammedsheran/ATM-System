@@ -144,6 +144,7 @@
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Login.cpp" />
+    <ClCompile Include="Transactions.cpp" />
     <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -151,6 +152,7 @@
     <ClInclude Include="Client.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Login.h" />
+    <ClInclude Include="Transactions.h" />
     <ClInclude Include="Utilities.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
