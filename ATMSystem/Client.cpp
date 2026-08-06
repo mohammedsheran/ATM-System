@@ -9,7 +9,10 @@ using namespace std;
 
 namespace client
 {
-	ST_Client currentClient{};
+	ST_Client* currentClient{};
+
+	extern vector <ST_Client> vClients{};
+
 	ST_Client ConvertLineToClientRecord(const string& recordLine, const string& delimiter)
 	{
 		ST_Client client{};
