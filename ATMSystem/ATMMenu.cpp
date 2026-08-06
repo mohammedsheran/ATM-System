@@ -48,6 +48,67 @@ namespace atmMenu
 		transactions::UpdateClientBalance(client::vClients, -amount);
 	}
 
+	int PerformQuickWithdrawOptions(EN_QuickWithdrawOptions option)
+	{
+		switch (option)
+		{
+		case atmMenu::EN_QuickWithdrawOptions::Twinty:
+			return 20;
+		case atmMenu::EN_QuickWithdrawOptions::Fifty:
+			return 50;
+		case atmMenu::EN_QuickWithdrawOptions::Hundred:
+			return 100;
+		case atmMenu::EN_QuickWithdrawOptions::TowHubdred:
+			return 200;
+		case atmMenu::EN_QuickWithdrawOptions::FourHundred:
+			return 400;
+		case atmMenu::EN_QuickWithdrawOptions::SixHundred:
+			return 600;
+		case atmMenu::EN_QuickWithdrawOptions::EightHundred:
+			return 800;
+		case atmMenu::EN_QuickWithdrawOptions::Thousand:
+			return 1000;
+		case atmMenu::EN_QuickWithdrawOptions::Exit:
+			ShowAtmMenu();
+			break;
+		default:
+			return 20;
+		}
+	}
+
+	void ShowQuickWithdrawScreen()
+	{
+		utilities::PrintScreenHeader("ATM Menu Screen");
+
+		cout << utilities::Tab(4) << "[1] 20."
+			<< utilities::Tab(4) << "[6] 600.\n";
+
+		cout << utilities::Tab(4) << "[2] 50."
+			<< utilities::Tab(4) << "[7] 800.\n";
+
+		cout << utilities::Tab(4) << "[3] 100."
+			<< utilities::Tab(3) << "[8] 1000.\n";
+
+		cout << utilities::Tab(4) << "[4] 200."
+			<< utilities::Tab(3) << "[9] Exit.\n";
+
+		cout << utilities::Tab(4) << "[5] 400.\n";
+
+		cout << utilities::Divider(110) << '\n';
+
+		cout << "\n Your balance is: " << client::currentClient->accountBalance;
+
+		int amount{ PerformQuickWithdrawOptions(static_cast<EN_QuickWithdrawOptions>(input::ReadNumberInRange("\n What an amount to withdraw? (1- 9): ", 1, 9))) };
+
+		if (amount > client::currentClient->accountBalance)
+		{
+			cout << "\n The amount exceeds your balance [" << client::currentClient->accountBalance << "].\n";
+			return;
+		}
+
+		transactions::UpdateClientBalance(client::vClients, -amount);
+	}
+
 	void PerformAtmMenuOptions(EN_AtmMenuOptions option)
 	{
 		switch (option)
@@ -62,7 +123,7 @@ namespace atmMenu
 			ShowWithdrawScreen();
 			break;
 		case atmMenu::EN_AtmMenuOptions::QuickWithdraw:
-			break;
+			ShowQuickWithdrawScreen();
 		case atmMenu::EN_AtmMenuOptions::ChangePin:
 			break;
 		default:

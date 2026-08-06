@@ -12,7 +12,28 @@ namespace atmMenu
 		Logout
 	};
 
+	enum class EN_QuickWithdrawOptions
+	{
+		Twinty = 1,
+		Fifty,
+		Hundred,
+		TowHubdred,
+		FourHundred,
+		SixHundred,
+		EightHundred,
+		Thousand,
+		Exit
+	};
+
 	void ShowCheckBalanceScreen();
+
+	void ShowDepositScreen();
+
+	void ShowWithdrawScreen();
+
+	int PerformQuickWithdrawOptions(EN_QuickWithdrawOptions);
+
+	void ShowQuickWithdrawScreen();
 
 	void PerformAtmMenuOptions(EN_AtmMenuOptions);
 
