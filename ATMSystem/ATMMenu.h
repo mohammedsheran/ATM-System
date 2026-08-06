@@ -12,7 +12,7 @@ namespace atmMenu
 		Logout
 	};
 
-	void ReturnToAtmMenu();
+	void ShowCheckBalanceScreen();
 
 	void PerformAtmMenuOptions(EN_AtmMenuOptions);
 

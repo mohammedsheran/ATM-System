@@ -8,14 +8,12 @@ using namespace std;
 
 int main()
 {
-	if (login::Login())
+	while (login::Login())
 	{
 		atmMenu::ShowAtmMenu();
 	}
-	else
-	{
-		cout << "\n Too many failed login attempts.\n";
-	}
+
+	cout << "\n Too many failed login attempts.\n";
 	
 	cout << endl;
 
