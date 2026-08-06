@@ -41,7 +41,7 @@ namespace atmMenu
 
 		while (amount % 5 != 0)
 		{
-			cout << "\nAmount must be a multiple of 5.";
+			cout << "\n Amount must be a multiple of 5.";
 			amount = input::ReadNumberInRange("\n Enter another withdraw amount multiple of 5's [" + to_string(5) + "-" + to_string(client::currentClient->accountBalance) + "]: ", 1, static_cast<int>(client::currentClient->accountBalance));
 		}
 
@@ -109,6 +109,21 @@ namespace atmMenu
 		transactions::UpdateClientBalance(client::vClients, -amount);
 	}
 
+	void ShowChangePinScreen()
+	{
+		utilities::PrintScreenHeader("Change PIN Screen");
+
+		string pinCode{ input::ReadString("\n Enter a new PIN code:") };
+
+		while (pinCode.size() != 4)
+		{
+			cout << "\n Invalid PIN code. It must contain exactly 4 digits.";
+			pinCode = input::ReadString("\n Enter another PIN code: ");
+		}
+
+		transactions::ChangeClientPin(client::vClients, pinCode);
+	}
+
 	void PerformAtmMenuOptions(EN_AtmMenuOptions option)
 	{
 		switch (option)
@@ -124,9 +139,12 @@ namespace atmMenu
 			break;
 		case atmMenu::EN_AtmMenuOptions::QuickWithdraw:
 			ShowQuickWithdrawScreen();
+			break;
 		case atmMenu::EN_AtmMenuOptions::ChangePin:
+			ShowChangePinScreen();
 			break;
 		default:
+			ShowCheckBalanceScreen();
 			break;
 		}
 	}
