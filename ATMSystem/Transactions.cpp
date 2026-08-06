@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include "Transactions.h"
+#include "Input.h"
 using namespace std;
 
 namespace transactions
