@@ -15,9 +15,15 @@ namespace client
 		string phoneNumber{};
 
 		double accountBalance{};
+
+		bool deletionFlag{};
 	};
 
 	ST_Client ConvertLineToClientRecord(const string&, const string & = "#:#");
 
 	string ConvertClientRecordToLine(const ST_Client&, const string & = "#:#");
+
+	vector <ST_Client> LoadClientsRecordFromFile(const string&);
+
+	bool SaveClientsRecordToFile(const string&, const vector <ST_Client>&);
 }

@@ -2,6 +2,7 @@
 #include <iostream>	
 #include <vector>
 #include <string>
+#include <fstream>
 #include "Client.h"
 #include "Utilities.h"
 using namespace std;
@@ -39,5 +40,52 @@ namespace client
 		recordLine += to_string(client.accountBalance);
 
 		return recordLine;
+	}
+
+	vector <ST_Client> LoadClientsRecordFromFile(const string& clientsFileName)
+	{
+		vector <ST_Client> vClients{};
+
+		ifstream file{ clientsFileName };
+
+		if (!file)
+		{
+			cout << "\nFaild to client file.\n";
+			return {};
+		}
+
+		string recordLine{};
+
+		while (getline(file, recordLine))
+		{
+			vClients.push_back(move(ConvertLineToClientRecord(recordLine)));
+		}
+
+		file.close();
+
+		return vClients;
+	}
+
+	bool SaveClientsRecordToFile(const string& clientsFileName, const vector <ST_Client>& vClients)
+	{
+		ofstream file{ clientsFileName };
+
+		if (!file)
+		{
+			cout << "\nFaild to client file.\n";
+			return {};
+		}
+
+		for (const auto& client : vClients)
+		{
+			if (!client.deletionFlag)
+			{
+				file << ConvertClientRecordToLine(client) << '\n';
+			}
+		}
+
+		file.close();
+
+		return true;
 	}
 }
