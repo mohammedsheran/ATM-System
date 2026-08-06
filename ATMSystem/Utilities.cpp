@@ -1,6 +1,6 @@
 
 #include <iostream>
-#include "utilities.h";
+#include "Utilities.h";
 using namespace std;
 
 namespace utilities {
@@ -38,12 +38,22 @@ namespace utilities {
 
         return vString;
     }
+
     string Replace(string message, const string& wordToReplace, const string& wordReplaceTo) {
-        short position(0);
+        size_t position{};
 
         while ((position = message.find(wordToReplace)) != string::npos)
             message = message.replace(position, wordToReplace.length(), wordReplaceTo);
 
         return message;
+    }
+
+    void PrintScreenHeader(const string& title)
+    {
+        system("cls");
+
+        cout << Divider(110) << '\n';
+        cout << Tab(6) << title << '\n';
+        cout << Divider(110) << '\n';
     }
 }
