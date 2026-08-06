@@ -88,4 +88,22 @@ namespace client
 
 		return true;
 	}
+
+	ST_Client* FindClientByAccountNumberAndPin(vector <ST_Client>& vClients, const string& accountNumber, const string& pinCode)
+	{
+		if (vClients.empty())
+		{
+			return {};
+		}
+
+		for (auto& client : vClients)
+		{
+			if (client.accountNumber == accountNumber && client.pinCode == pinCode)
+			{
+				return &client;
+			}
+		}
+
+		return {};
+	}
 }

@@ -26,4 +26,6 @@ namespace client
 	vector <ST_Client> LoadClientsRecordFromFile(const string&);
 
 	bool SaveClientsRecordToFile(const string&, const vector <ST_Client>&);
+
+	ST_Client* FindClientByAccountNumberAndPin(vector <ST_Client>&, const string&, const string&);
 }
