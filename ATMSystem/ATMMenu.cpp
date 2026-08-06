@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <string>
 #include "ATMMenu.h"
 #include "Utilities.h"
 #include "Login.h"
@@ -32,6 +33,21 @@ namespace atmMenu
 		transactions::UpdateClientBalance(client::vClients, amount);
 	}
 
+	void ShowWithdrawScreen()
+	{
+		utilities::PrintScreenHeader("Withdraw Screen");
+
+		int amount{ input::ReadNumberInRange("\n Enter a withdraw amount multiple of 5's [" + to_string(5) + "-" + to_string(client::currentClient->accountBalance) + "]: ", 5, static_cast<int>(client::currentClient->accountBalance)) };
+
+		while (amount % 5 != 0)
+		{
+			cout << "\nAmount must be a multiple of 5.";
+			amount = input::ReadNumberInRange("\n Enter another withdraw amount multiple of 5's [" + to_string(5) + "-" + to_string(client::currentClient->accountBalance) + "]: ", 1, static_cast<int>(client::currentClient->accountBalance));
+		}
+
+		transactions::UpdateClientBalance(client::vClients, -amount);
+	}
+
 	void PerformAtmMenuOptions(EN_AtmMenuOptions option)
 	{
 		switch (option)
@@ -43,6 +59,7 @@ namespace atmMenu
 			ShowDepositScreen();
 			break;
 		case atmMenu::EN_AtmMenuOptions::Withdraw:
+			ShowWithdrawScreen();
 			break;
 		case atmMenu::EN_AtmMenuOptions::QuickWithdraw:
 			break;
