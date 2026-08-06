@@ -5,6 +5,8 @@ using namespace std;
 
 namespace client
 {
+	const string clientsFileName{ "Clients.txt" };
+
 	struct ST_Client
 	{
 		string accountNumber{};
@@ -14,4 +16,8 @@ namespace client
 
 		double accountBalance{};
 	};
+
+	ST_Client ConvertLineToClientRecord(const string&, const string & = "#:#");
+
+	string ConvertClientRecordToLine(const ST_Client&, const string & = "#:#");
 }
