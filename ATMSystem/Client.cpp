@@ -9,7 +9,8 @@ using namespace std;
 
 namespace client
 {
-	ST_Client ConvertLineToClientRecord(const string& recordLine, const string& delimiter= "#:#")
+	ST_Client currentClient{};
+	ST_Client ConvertLineToClientRecord(const string& recordLine, const string& delimiter)
 	{
 		ST_Client client{};
 
@@ -29,7 +30,7 @@ namespace client
 		return client;
 	}
 
-	string ConvertClientRecordToLine(const ST_Client& client, const string& separator = "#:#")
+	string ConvertClientRecordToLine(const ST_Client& client, const string& separator)
 	{
 		string recordLine{};
 

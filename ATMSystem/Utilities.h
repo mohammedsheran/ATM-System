@@ -14,4 +14,6 @@ namespace utilities {
     vector <string> SplitString(string text, const string & = " ");
 
     string Replace(string message, const string&, const string&);
+
+    void PrintScreenHeader(const string&);
 }

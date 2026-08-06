@@ -19,6 +19,8 @@ namespace client
 		bool deletionFlag{};
 	};
 
+	extern ST_Client currentClient;
+
 	ST_Client ConvertLineToClientRecord(const string&, const string & = "#:#");
 
 	string ConvertClientRecordToLine(const ST_Client&, const string & = "#:#");
