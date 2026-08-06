@@ -35,6 +35,8 @@ namespace atmMenu
 
 	void ShowQuickWithdrawScreen();
 
+	void ShowChangePinScreen();
+
 	void PerformAtmMenuOptions(EN_AtmMenuOptions);
 
 	void ShowAtmMenu();
