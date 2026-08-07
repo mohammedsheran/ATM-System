@@ -148,7 +148,7 @@ namespace input {
 
         do
         {
-            number = ReadShort(message);
+            number = ReadFloat(message);
 
             if ((number < from) || (number > to)) {
                 cout << " Invalid Input!\n\n";
@@ -164,7 +164,7 @@ namespace input {
 
         do
         {
-            number = ReadShort(message);
+            number = ReadDouble(message);
 
             if ((number < from) || (number > to)) {
                 cout << " Invalid Input!\n\n";

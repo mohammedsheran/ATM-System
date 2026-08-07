@@ -9,7 +9,7 @@ namespace transactions
 {
 	void ShowUserBalance(const double&);
 
-	bool UpdateClientBalance(const vector<client::ST_Client>&, const double&);
+	bool UpdateClientBalance(const double&);
 
-	bool ChangeClientPin(const vector<client::ST_Client>&, const string&);
+	bool ChangeClientPin(const string&);
 }
