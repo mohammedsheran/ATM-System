@@ -30,50 +30,79 @@ namespace atmMenu
 			amount = input::ReadDouble("\n Enter another deposit amount: ");
 		}
 
-		transactions::UpdateClientBalance(client::vClients, amount);
+		transactions::UpdateClientBalance(amount);
+	}
+
+	int GetWithdrawAmount()
+	{
+		int amount{ input::ReadInt("\n Enter a withdraw amount multiple of 5's: ") };
+
+		while (amount % 5 != 0)
+		{
+			cout << "\n Amount must be a multiple of 5.";
+			amount = input::ReadInt("\n Enter another withdraw amount multiple of 5's: ");
+		}
+
+		return amount;
 	}
 
 	void ShowWithdrawScreen()
 	{
 		utilities::PrintScreenHeader("Withdraw Screen");
 
-		int amount{ input::ReadNumberInRange("\n Enter a withdraw amount multiple of 5's [" + to_string(5) + "-" + to_string(client::currentClient->accountBalance) + "]: ", 5, static_cast<int>(client::currentClient->accountBalance)) };
+		int amount{ GetWithdrawAmount()};
 
-		while (amount % 5 != 0)
+		if (amount > client::currentClient->accountBalance)
 		{
-			cout << "\n Amount must be a multiple of 5.";
-			amount = input::ReadNumberInRange("\n Enter another withdraw amount multiple of 5's [" + to_string(5) + "-" + to_string(client::currentClient->accountBalance) + "]: ", 1, static_cast<int>(client::currentClient->accountBalance));
+			cout << "\n The amount exceeds your balance [" << client::currentClient->accountBalance << "].\n";
+			return;
 		}
 
-		transactions::UpdateClientBalance(client::vClients, -amount);
+		transactions::UpdateClientBalance(-amount);
 	}
 
-	int PerformQuickWithdrawOptions(EN_QuickWithdrawOptions option)
+	int GetQuickWithdrawOption(const short& option)
 	{
 		switch (option)
 		{
-		case atmMenu::EN_QuickWithdrawOptions::Twinty:
+		case 1:
 			return 20;
-		case atmMenu::EN_QuickWithdrawOptions::Fifty:
+		case 2:
 			return 50;
-		case atmMenu::EN_QuickWithdrawOptions::Hundred:
+		case 3:
 			return 100;
-		case atmMenu::EN_QuickWithdrawOptions::TowHubdred:
+		case 4:
 			return 200;
-		case atmMenu::EN_QuickWithdrawOptions::FourHundred:
+		case 5:
 			return 400;
-		case atmMenu::EN_QuickWithdrawOptions::SixHundred:
+		case 6:
 			return 600;
-		case atmMenu::EN_QuickWithdrawOptions::EightHundred:
+		case 7:
 			return 800;
-		case atmMenu::EN_QuickWithdrawOptions::Thousand:
-			return 1000;
-		case atmMenu::EN_QuickWithdrawOptions::Exit:
-			ShowAtmMenu();
-			break;
+		case 8:
+			return 100;
 		default:
 			return 20;
 		}
+	}
+
+	void PerformQuickWithdrawOptions(const short& option)
+	{
+		if (option == 9)
+		{
+			ShowAtmMenu();
+			return;
+		}
+
+		int amount = GetQuickWithdrawOption(option);
+
+		if (amount > client::currentClient->accountBalance)
+		{
+			cout << "\n The amount exceeds your balance [" << client::currentClient->accountBalance << "].\n";
+			return;
+		}
+
+		transactions::UpdateClientBalance(-amount);
 	}
 
 	void ShowQuickWithdrawScreen()
@@ -98,15 +127,7 @@ namespace atmMenu
 
 		cout << "\n Your balance is: " << client::currentClient->accountBalance;
 
-		int amount{ PerformQuickWithdrawOptions(static_cast<EN_QuickWithdrawOptions>(input::ReadNumberInRange("\n What an amount to withdraw? (1- 9): ", 1, 9))) };
-
-		if (amount > client::currentClient->accountBalance)
-		{
-			cout << "\n The amount exceeds your balance [" << client::currentClient->accountBalance << "].\n";
-			return;
-		}
-
-		transactions::UpdateClientBalance(client::vClients, -amount);
+		PerformQuickWithdrawOptions(input::ReadNumberInRange("\n What an amount to withdraw? (1- 9): ", 1, 9));
 	}
 
 	void ShowChangePinScreen()
@@ -121,7 +142,7 @@ namespace atmMenu
 			pinCode = input::ReadString("\n Enter another PIN code: ");
 		}
 
-		transactions::ChangeClientPin(client::vClients, pinCode);
+		transactions::ChangeClientPin(pinCode);
 	}
 
 	void PerformAtmMenuOptions(EN_AtmMenuOptions option)

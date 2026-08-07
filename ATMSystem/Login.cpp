@@ -8,11 +8,11 @@ using namespace std;
 
 namespace login
 {
-	client::ST_Client* ClientAuthenticate(vector <client::ST_Client>& vClients) {
+	client::ST_Client* ClientAuthenticate() {
 		string accountNumber{ input::ReadString("\n Enter account number: ") };
 		string pinCode{ input::ReadString(" Enter PIN code      : ") };
 
-		return client::FindClientByAccountNumberAndPin(vClients, accountNumber, pinCode);
+		return client::FindClientByAccountNumberAndPin(client::vClients, accountNumber, pinCode);
 	}
 
 	bool Login()
@@ -25,7 +25,7 @@ namespace login
 
 		do
 		{
-			client::ST_Client* foundClient{ ClientAuthenticate(client::vClients) };
+			client::ST_Client* foundClient{ ClientAuthenticate() };
 
 			if (!foundClient)
 			{
